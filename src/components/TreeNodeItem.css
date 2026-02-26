@@ -1,0 +1,214 @@
+.tree-node {
+    position: relative;
+    margin-top: 6px;
+}
+
+/* vertical dashed connector line */
+.tree-node__connector {
+    position: absolute;
+    left: -16px;
+    top: -12px;
+    bottom: 0;
+    border-left: 1px dashed #cfcfcf;
+}
+
+.tree-node__row {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+/* ── node pill ── */
+.tree-node__pill {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 10px;
+    border-radius: 20px;
+    background: #fff;
+    border: 1px solid #e5e7eb;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+}
+
+/* green letter badge */
+.tree-node__badge {
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    background: #b9f6ca;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 600;
+    font-size: 0.75rem;
+    flex-shrink: 0;
+}
+
+/* label text */
+.tree-node__label {
+    font-size: 0.875rem;
+    color: #333;
+    user-select: none;
+    cursor: default;
+    white-space: nowrap;
+}
+
+/* inline text input for editing */
+.tree-node__input {
+    font-size: 0.875rem;
+    font-family: inherit;
+    border: 1px solid #1976d2;
+    border-radius: 4px;
+    padding: 2px 6px;
+    outline: none;
+    color: #333;
+    width: 120px;
+}
+
+.tree-node__input:focus {
+    box-shadow: 0 0 0 2px rgba(25, 118, 210, 0.2);
+}
+
+/* ── icon buttons ── */
+.icon-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 24px;
+    border: none;
+    background: transparent;
+    border-radius: 4px;
+    cursor: pointer;
+    padding: 0;
+    color: #555;
+    transition: background 0.15s, color 0.15s;
+    flex-shrink: 0;
+}
+
+.icon-btn:hover {
+    background: #f0f0f0;
+    color: #1976d2;
+}
+
+.icon-btn--danger:hover {
+    background: #fdecea;
+    color: #d32f2f;
+}
+
+/* toggle arrow button (chevron/expand) – slightly larger hit area */
+.toggle-btn {
+    width: 28px;
+    height: 28px;
+    color: #666;
+}
+
+.toggle-btn:hover {
+    background: #eeeeee;
+    color: #333;
+}
+
+/* drag handle */
+.drag-handle {
+    cursor: grab;
+    color: #aaa;
+}
+
+.drag-handle:hover {
+    color: #555;
+    background: #f0f0f0;
+}
+
+.drag-handle:active {
+    cursor: grabbing;
+}
+
+/* ── loading spinner ── */
+.spinner {
+    width: 14px;
+    height: 14px;
+    border: 2px solid #e0e0e0;
+    border-top-color: #1976d2;
+    border-radius: 50%;
+    animation: spin 0.7s linear infinite;
+    flex-shrink: 0;
+}
+
+@keyframes spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* ── Tooltip system ── */
+/* Any element with [data-tooltip] gets a CSS-only tooltip */
+[data-tooltip] {
+    position: relative;
+}
+
+/* The tooltip bubble — built from ::before (text) + ::after (arrow) */
+[data-tooltip]::before {
+    content: attr(data-tooltip);
+    position: absolute;
+    bottom: calc(100% + 8px);
+    left: 50%;
+    transform: translateX(-50%);
+    white-space: nowrap;
+    background: #1a1a2e;
+    color: #fff;
+    font-size: 0.72rem;
+    font-family: system-ui, -apple-system, sans-serif;
+    font-weight: 500;
+    line-height: 1.2;
+    padding: 5px 9px;
+    border-radius: 6px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+    pointer-events: none;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.18s ease, transform 0.18s ease;
+    transform: translateX(-50%) translateY(4px);
+    z-index: 9999;
+}
+
+/* Arrow pointing down (towards the element) */
+[data-tooltip]::after {
+    content: '';
+    position: absolute;
+    bottom: calc(100% + 2px);
+    left: 50%;
+    transform: translateX(-50%);
+    border: 5px solid transparent;
+    border-top-color: #1a1a2e;
+    pointer-events: none;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.18s ease;
+    z-index: 9999;
+}
+
+/* Show on hover */
+[data-tooltip]:hover::before,
+[data-tooltip]:hover::after {
+    opacity: 1;
+    visibility: visible;
+    transform: translateX(-50%) translateY(0);
+}
+
+/* ── Bottom position variant (data-tooltip-pos="bottom") ── */
+[data-tooltip][data-tooltip-pos="bottom"]::before {
+    bottom: unset;
+    top: calc(100% + 8px);
+    transform: translateX(-50%) translateY(-4px);
+}
+
+[data-tooltip][data-tooltip-pos="bottom"]::after {
+    bottom: unset;
+    top: calc(100% + 2px);
+    border-top-color: transparent;
+    border-bottom-color: #1a1a2e;
+}
+
+[data-tooltip][data-tooltip-pos="bottom"]:hover::before {
+    transform: translateX(-50%) translateY(0);
+}
